@@ -1,0 +1,183 @@
+.board-wrapper {
+  display: flex;
+  align-items: flex-start;
+  gap: 0;
+  user-select: none;
+  position: relative;
+}
+
+.chess-board {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+  width: var(--board-size);
+  height: var(--board-size);
+  min-width: 360px;
+  min-height: 360px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow:
+    0 0 0 2px rgba(255,255,255,0.06),
+    0 20px 60px rgba(0,0,0,0.6),
+    0 0 80px rgba(0,0,0,0.4);
+}
+
+/* Squares */
+.square {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.12s ease;
+  cursor: pointer;
+}
+
+.square.light {
+  background-color: #d4c5a9;
+}
+
+.square.dark {
+  background-color: #7c6850;
+}
+
+.square.selected {
+  background-color: rgba(99, 179, 237, 0.65) !important;
+}
+
+.square.last-move.light {
+  background-color: rgba(246, 224, 94, 0.55);
+}
+
+.square.last-move.dark {
+  background-color: rgba(246, 224, 94, 0.45);
+}
+
+.square.best-from {
+  background-color: rgba(104, 211, 145, 0.65) !important;
+}
+
+.square.best-to {
+  background-color: rgba(104, 211, 145, 0.45) !important;
+}
+
+/* Move hints */
+.move-hint {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.dot-hint::after {
+  content: '';
+  position: absolute;
+  inset: 50%;
+  transform: translate(-50%, -50%);
+  width: 28%;
+  height: 28%;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.22);
+  top: 50%;
+  left: 50%;
+}
+
+.capture-hint::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 4px rgba(0, 0, 0, 0.22);
+}
+
+/* Chess Pieces */
+.piece {
+  font-size: calc(var(--board-size) / 8 * 0.85);
+  line-height: 1;
+  position: relative;
+  z-index: 3;
+  cursor: grab;
+  transition: transform 0.08s ease;
+  display: block;
+  text-align: center;
+  pointer-events: none;
+}
+
+.white-piece {
+  color: #f0ece4;
+  filter: drop-shadow(0 1px 3px rgba(0,0,0,0.6)) drop-shadow(0 0 1px rgba(0,0,0,0.8));
+}
+
+.black-piece {
+  color: #1a1208;
+  filter: drop-shadow(0 1px 2px rgba(0,0,0,0.3));
+}
+
+.piece.dragging {
+  opacity: 0;
+}
+
+/* Drag Ghost */
+.drag-ghost {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 8px 24px rgba(0,0,0,0.6));
+}
+
+.drag-ghost .piece {
+  font-size: 64px;
+  cursor: grabbing;
+}
+
+/* Rank and File Labels */
+.rank-labels {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  padding: 4px 6px 24px 0;
+  height: var(--board-size);
+  min-height: 360px;
+}
+
+.rank-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+  display: flex;
+  align-items: center;
+  height: calc(100% / 8);
+}
+
+.file-labels {
+  display: flex;
+  justify-content: space-around;
+  padding: 6px 0 0;
+  width: var(--board-size);
+  min-width: 360px;
+}
+
+.file-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+  text-align: center;
+  flex: 1;
+}
+
+@media (max-width: 900px) {
+  .chess-board {
+    min-width: 300px;
+    min-height: 300px;
+  }
+
+  .rank-labels {
+    min-height: 300px;
+  }
+
+  .file-labels {
+    min-width: 300px;
+  }
+}

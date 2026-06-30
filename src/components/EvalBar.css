@@ -1,0 +1,72 @@
+.eval-bar-wrapper {
+  margin-right: 12px;
+  height: var(--board-size);
+  min-height: 360px;
+  display: flex;
+  align-items: stretch;
+}
+
+.eval-bar {
+  width: 24px;
+  height: 100%;
+  background: #1a1208;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column-reverse;
+  border: 1px solid rgba(255,255,255,0.1);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
+
+.eval-bar-fill {
+  position: absolute;
+  left: 0;
+  right: 0;
+  transition: height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.eval-bar-fill.white {
+  background: #f0ece4;
+  bottom: 0;
+}
+
+.eval-bar-fill.black {
+  background: #2a1f14;
+  top: 0;
+}
+
+.eval-number {
+  position: absolute;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  z-index: 10;
+  padding: 6px 0;
+}
+
+.eval-number.top {
+  top: 0;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.eval-number.bottom {
+  bottom: 0;
+  color: rgba(0, 0, 0, 0.7);
+}
+
+@media (max-width: 900px) {
+  .eval-bar-wrapper {
+    min-height: 300px;
+    margin-right: 8px;
+  }
+  .eval-bar {
+    width: 18px;
+  }
+  .eval-number {
+    font-size: 9px;
+  }
+}
